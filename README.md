@@ -1,0 +1,27 @@
+# JJJame
+
+JJJame is a local multiplayer platformer about timing jumps and coordinating color-triggered level objects.
+
+## Run the project
+
+1. Install Godot 4.8. The first verified build is `4.8.stable.arch_linux.6b1d9928d`. Use the same engine build across the team before exchanging scenes.
+2. Import `project.godot` into the Godot Project Manager, or run `godot --editor --path .` from the repository root.
+3. Press **F6** with `main.tscn` open or **F5** to run the project. Choose the active player count and each player’s color, then click **Load stage**. Press a player’s trigger button to toggle the objects in all groups assigned to that player.
+
+Keep local export builds in `builds/` so they stay out of Git.
+
+## Object groups
+
+Assign each object a group ID from 1 to 4 in the scene. On stage load, groups are assigned in player order and wrap back to Player 1 as needed. With two players, P1 gets groups 1 and 3, and P2 gets groups 2 and 4. Each group takes its assigned player’s color and shape. Trigger routing follows the player assignment even if two players choose the same color.
+
+See [CHANGELOG.md](CHANGELOG.md) for implementation changes.
+
+## Level handoff
+
+Use this workflow once `LevelBase.tscn` is available.
+
+1. With Git, pull the latest changes and create a branch for your assigned level using the terminal or VS Code. Without Git, start from the project copy supplied by the lead.
+2. Duplicate `LevelBase.tscn` as your assigned `Level_XX.tscn` in `levels/`. Use the shared assets and edit your level scene.
+3. With Git, send your branch to the lead for review. Without Git, send the single `Level_XX.tscn` file to the lead for integration.
+
+The next infrastructure task is the input manager for two keyboard layouts and hot-plugged gamepads.

@@ -1,0 +1,9 @@
+# Changelog
+
+## Verified player group preview
+
+- **1.1.2 (partial)** — Local exports go in the ignored `builds/` directory. The local Godot 4.8 build is documented. Verifying the other developers’ builds is still pending.
+- **1.1.3** — Documented the three-step level handoff in the setup guide.
+- **1.2.1** — Added a shared palette with red squares, green triangles, yellow diamonds, and blue circles.
+- **1.2.2** — Objects use group IDs 1–4. At stage load, groups are distributed across active players in order and inherit their assigned player’s color and shape. Each player’s trigger activates all of their groups.
+- **1.2.2a** — Verified group ownership, colors, and trigger routing for 1–4 players. The preview shows one object per group and lets you choose player colors and reload the stage.
