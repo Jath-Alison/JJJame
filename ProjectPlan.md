@@ -71,6 +71,7 @@
 * [x] **1.3.3:** Headless collision tests reproduced players getting pinned at a wall and at a step with full player-to-player collision. The terrain-only collision mask let both players move clear.
 * [ ] **Movement and controls follow-up:** Playtest the movement room with keyboard and gamepad. Try solid player collisions around walls and steps in a live multiplayer session. Tune acceleration, stopping, sprinting, jump height, wall slides, and wall jumps based on how they feel in play. Check stick dead zones, default bindings, and the timing of coyote jumps and buffered jumps.
 * [ ] **Wall-jump momentum follow-up:** Let horizontal input influence momentum as soon as a wall jump begins. Tune the initial push so the player clears the wall without a fixed-speed lockout.
+* [ ] **Natural movement follow-up:** Tune how momentum carries through direction changes, takeoff, and landing. Playtest quick reversals and transitions between walking and sprinting with keyboard and gamepad.
 
 
 * *Definition of Done:* 2+ players can platform smoothly, trigger their assigned color channel, enter/exit bubbles, and reset on a team wipe.
@@ -80,8 +81,8 @@
 * *Objective & Context:* Frame all living players smoothly without losing platform readability.
 * *Dependencies:* Task 1.3
 * *Sub-tasks:*
-* [ ] **1.4.1:** Build `MultiTargetCamera2D.gd` calculating the bounding box of all `Active` players and smoothing position + zoom between configurable `min_zoom` and `max_zoom`.
-* [ ] **1.4.2:** Add an off-screen tether: if a player falls outside the viewport bounds for >1.5s, automatically place them in a `Bubble` drifting back toward the group.
+* [x] **1.4.1:** Frame all active players with a camera that smoothly pans and zooms between configurable limits.
+* [ ] **1.4.2:** Add an off-screen tether. If an active player stays outside the viewport bounds for more than 1.5 seconds, place them in a player-controlled bubble.
 
 
 * *Definition of Done:* Splitting 2–4 players apart smoothly zooms out to the cap and bubbles trailing players without trapping anyone off-screen.

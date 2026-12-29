@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://levels/movement_room.gd" id="1"]
+[ext_resource type="Script" path="res://levels/multi_target_camera_2d.gd" id="2"]
 
 [node name="MovementRoom" type="Node2D"]
 script = ExtResource("1")
@@ -41,7 +42,16 @@ polygon = PackedVector2Array(-8, 6, -4, -6, 0, 6, 4, -6, 8, 6)
 
 [node name="Players" type="Node2D" parent="."]
 
-[node name="WipeNotice" type="Label" parent="."]
+[node name="MultiTargetCamera2D" type="Camera2D" parent="." node_paths=PackedStringArray("players")]
+position = Vector2(288, 160)
+process_callback = 0
+script = ExtResource("2")
+players = NodePath("../Players")
+room_bounds = Rect2(0, 0, 576, 320)
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="WipeNotice" type="Label" parent="Overlay"]
 visible = false
 offset_left = 12.0
 offset_top = 24.0

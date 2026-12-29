@@ -1,5 +1,9 @@
 # Changelog
 
+## Multiplayer camera
+
+- **1.4.1** — Added a movement-room camera that frames living players and smooths its pan and zoom as the team moves. The team wipe notice stays fixed on screen.
+
 ## Player collision
 
 - **1.3.3** — Headless comparisons reproduced players getting pinned by teammates at a wall and a step with solid player collision enabled. The player scene enables solid player collision for the live playtest. Wall slides and wall jumps require terrain contact.

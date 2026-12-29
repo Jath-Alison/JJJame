@@ -12,8 +12,9 @@ var _wipe_elapsed := 0.0
 @onready var _terrain: StaticBody2D = $Terrain
 @onready var _players: Node2D = $Players
 @onready var _checkpoint: Marker2D = $Checkpoint
-@onready var _wipe_notice: Label = $WipeNotice
+@onready var _wipe_notice: Label = $Overlay/WipeNotice
 @onready var _spikes: Polygon2D = $Spikes
+@onready var _camera = $MultiTargetCamera2D
 
 
 func load_players(count: int) -> void:
@@ -28,6 +29,7 @@ func load_players(count: int) -> void:
 		player.player_id = index + 1
 		_players.add_child(player)
 		player.respawn_at(_checkpoint_position(player.player_id))
+	_camera.snap_to_players()
 
 
 func _physics_process(delta: float) -> void:
@@ -81,6 +83,7 @@ func _checkpoint_position(player_id: int) -> Vector2:
 func _reset_checkpoint() -> void:
 	for player: PLAYER_CONTROLLER in _players.get_children():
 		player.respawn_at(_checkpoint_position(player.player_id))
+	_camera.snap_to_players()
 	_wipe_elapsed = 0.0
 	_wipe_notice.hide()
 
