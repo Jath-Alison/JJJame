@@ -1,22 +1,86 @@
 extends Node2D
 
 const PLAYER = preload("res://entities/player/Player.tscn")
+const PLAYER_CONTROLLER = preload("res://entities/player/player.gd")
 const ROOM_SIZE := Vector2(576, 320)
+const WIPE_DELAY := 0.65
+const SPAWN_SPACING := 30.0
+
+var _bubble_bounds := Rect2(Vector2.ZERO, ROOM_SIZE).grow(-PLAYER_CONTROLLER.BUBBLE_RADIUS)
+var _wipe_elapsed := 0.0
 
 @onready var _terrain: StaticBody2D = $Terrain
 @onready var _players: Node2D = $Players
+@onready var _checkpoint: Marker2D = $Checkpoint
+@onready var _wipe_notice: Label = $WipeNotice
+@onready var _hazard_shape: CollisionShape2D = $Hazard/CollisionShape2D
+
+
+func _ready() -> void:
+	$Hazard.body_entered.connect(_on_hazard_body_entered, CONNECT_DEFERRED)
 
 
 func load_players(count: int) -> void:
+	_wipe_elapsed = 0.0
+	_wipe_notice.hide()
 	for player in _players.get_children():
 		_players.remove_child(player)
 		player.queue_free()
 	for index in range(count):
-		var player = PLAYER.instantiate()
+		var player := PLAYER.instantiate() as PLAYER_CONTROLLER
 		player.name = "Player%d" % (index + 1)
 		player.player_id = index + 1
-		player.position = Vector2(44 + index * 36, 267)
 		_players.add_child(player)
+		player.respawn_at(_checkpoint_position(player.player_id))
+
+
+func _physics_process(delta: float) -> void:
+	var living: Array[PLAYER_CONTROLLER] = []
+	var bubbles: Array[PLAYER_CONTROLLER] = []
+	for player: PLAYER_CONTROLLER in _players.get_children():
+		if player.is_bubbled():
+			player.move_bubble(_bubble_bounds, delta)
+			bubbles.append(player)
+		else:
+			living.append(player)
+	if living.is_empty() and not bubbles.is_empty():
+		_wipe_notice.show()
+		_wipe_elapsed += delta
+		if _wipe_elapsed >= WIPE_DELAY:
+			_reset_checkpoint()
+		return
+	if _wipe_elapsed > 0.0:
+		_wipe_elapsed = 0.0
+		_wipe_notice.hide()
+
+	for bubble in bubbles:
+		if not bubble.can_be_revived():
+			continue
+		for teammate in living:
+			if teammate.touches_bubble(bubble.global_position):
+				bubble.respawn_at(teammate.global_position)
+				break
+
+
+func _on_hazard_body_entered(body: Node2D) -> void:
+	if not is_instance_valid(body) or not body is PLAYER_CONTROLLER or body.get_parent() != _players:
+		return
+	# A deferred overlap can arrive after a player has returned to the checkpoint.
+	var size: Vector2 = _hazard_shape.shape.size
+	var bounds := Rect2(_hazard_shape.global_position - size * 0.5, size)
+	if bounds.intersects(body.get_body_bounds(), true):
+		body.enter_bubble()
+
+
+func _checkpoint_position(player_id: int) -> Vector2:
+	return _checkpoint.global_position + Vector2((player_id - 1) * SPAWN_SPACING, 0.0)
+
+
+func _reset_checkpoint() -> void:
+	for player: PLAYER_CONTROLLER in _players.get_children():
+		player.respawn_at(_checkpoint_position(player.player_id))
+	_wipe_elapsed = 0.0
+	_wipe_notice.hide()
 
 
 func _draw() -> void:

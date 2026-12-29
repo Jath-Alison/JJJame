@@ -9,8 +9,13 @@ const NO_DEVICE := -3
 const DEAD_ZONE := 0.25
 
 const KEYBOARD_LAYOUTS := {
-	KEYBOARD_1: { "left": KEY_A, "right": KEY_D, "jump": KEY_W, "sprint": KEY_F, "trigger": KEY_G },
-	KEYBOARD_2: { "left": KEY_LEFT, "right": KEY_RIGHT, "jump": KEY_UP, "sprint": KEY_COMMA, "trigger": KEY_PERIOD },
+	KEYBOARD_1: {
+		"left": KEY_A, "right": KEY_D, "jump": KEY_W, "down": KEY_S, "sprint": KEY_F, "trigger": KEY_G,
+	},
+	KEYBOARD_2: {
+		"left": KEY_LEFT, "right": KEY_RIGHT, "jump": KEY_UP, "down": KEY_DOWN,
+		"sprint": KEY_COMMA, "trigger": KEY_PERIOD,
+	},
 }
 
 var _player_devices: Array[int] = []
@@ -38,19 +43,32 @@ func get_player_device(player_id: int) -> int:
 
 
 func get_move_axis(player_id: int) -> float:
+	return _read_axis(player_id, "left", "right", JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_AXIS_LEFT_X)
+
+
+func get_vertical_axis(player_id: int) -> float:
+	return _read_axis(player_id, "jump", "down", JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_AXIS_LEFT_Y)
+
+
+func _read_axis(
+	player_id: int, negative_key: String, positive_key: String,
+	negative_button: JoyButton, positive_button: JoyButton, stick_axis: JoyAxis
+) -> float:
 	var device := get_player_device(player_id)
 	if device == NO_DEVICE:
 		return 0.0
 	if device < 0:
 		var keys: Dictionary = KEYBOARD_LAYOUTS[device]
-		return float(Input.is_physical_key_pressed(keys.right)) - float(Input.is_physical_key_pressed(keys.left))
+		return float(Input.is_physical_key_pressed(keys[positive_key])) - float(
+			Input.is_physical_key_pressed(keys[negative_key])
+		)
 
-	var dpad := float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_RIGHT)) - float(
-		Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_LEFT)
+	var dpad := float(Input.is_joy_button_pressed(device, positive_button)) - float(
+		Input.is_joy_button_pressed(device, negative_button)
 	)
 	if dpad != 0.0:
 		return dpad
-	var axis := Input.get_joy_axis(device, JOY_AXIS_LEFT_X)
+	var axis := Input.get_joy_axis(device, stick_axis)
 	if absf(axis) <= DEAD_ZONE:
 		return 0.0
 	return signf(axis) * inverse_lerp(DEAD_ZONE, 1.0, absf(axis))

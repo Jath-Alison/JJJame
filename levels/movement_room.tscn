@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://levels/movement_room.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="HazardShape"]
+size = Vector2(16, 12)
 
 [node name="MovementRoom" type="Node2D"]
 script = ExtResource("1")
@@ -31,4 +34,31 @@ polygon = PackedVector2Array(394, 118, 428, 118, 428, 292, 394, 292)
 [node name="FarPlatform" type="CollisionPolygon2D" parent="Terrain"]
 polygon = PackedVector2Array(468, 188, 529, 188, 529, 206, 468, 206)
 
+[node name="Checkpoint" type="Marker2D" parent="."]
+position = Vector2(96, 267)
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(20, 286)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("HazardShape")
+
+[node name="Spikes" type="Polygon2D" parent="Hazard"]
+color = Color(1, 0.43, 0.42, 1)
+polygon = PackedVector2Array(-8, 6, -4, -6, 0, 6, 4, -6, 8, 6)
+
 [node name="Players" type="Node2D" parent="."]
+
+[node name="WipeNotice" type="Label" parent="."]
+visible = false
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 564.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "Team bubbled · Returning to checkpoint"
+horizontal_alignment = 1

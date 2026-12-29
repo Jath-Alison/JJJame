@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+const BUBBLE_RADIUS := 17.0
+const BUBBLE_SPEED := 95.0
+const REVIVE_COOLDOWN := 0.75
+
 @export_range(1, 4) var player_id := 1
 @export var run_speed := 190.0
 @export var sprint_speed := 285.0
@@ -21,6 +25,13 @@ var _can_cut_jump := false
 var _coyote_remaining := 0.0
 var _jump_buffer_remaining := 0.0
 var _wall_lock_remaining := 0.0
+var _bubbled := false
+var _revive_remaining := 0.0
+
+@onready var _body: Polygon2D = $Body
+@onready var _shape: RectangleShape2D = $CollisionShape2D.shape
+@onready var _living_layer := collision_layer
+@onready var _living_mask := collision_mask
 
 
 func _ready() -> void:
@@ -31,7 +42,60 @@ func _ready() -> void:
 	if color >= 0:
 		var palette = ColorBus.COLOR_THEME
 		marker.text = "%s%d" % [palette.color_shapes[color], player_id]
-		$Body.color = palette.colors[color]
+		_body.color = palette.colors[color]
+
+
+func is_bubbled() -> bool:
+	return _bubbled
+
+
+func can_be_revived() -> bool:
+	return _bubbled and _revive_remaining <= 0.0
+
+
+func enter_bubble() -> void:
+	if not is_inside_tree() or _bubbled:
+		return
+	_reset_motion()
+	_revive_remaining = REVIVE_COOLDOWN
+	_set_bubbled(true)
+
+
+func respawn_at(spawn_position: Vector2) -> void:
+	global_position = spawn_position
+	force_update_transform()
+	_reset_motion()
+	_revive_remaining = 0.0
+	_set_bubbled(false)
+
+
+func move_bubble(bounds: Rect2, delta: float) -> void:
+	var direction := Vector2(
+		InputManager.get_move_axis(player_id),
+		InputManager.get_vertical_axis(player_id)
+	)
+	position = (position + direction.limit_length() * BUBBLE_SPEED * delta).clamp(bounds.position, bounds.end)
+	if _revive_remaining > 0.0:
+		_revive_remaining = maxf(0.0, _revive_remaining - delta)
+		if can_be_revived():
+			queue_redraw()
+
+
+func get_body_bounds() -> Rect2:
+	return Rect2(global_position - _shape.size * 0.5, _shape.size)
+
+
+func touches_bubble(bubble_position: Vector2) -> bool:
+	var hitbox := get_body_bounds()
+	var closest := bubble_position.clamp(hitbox.position, hitbox.end)
+	return closest.distance_squared_to(bubble_position) <= BUBBLE_RADIUS * BUBBLE_RADIUS
+
+
+func _draw() -> void:
+	if _bubbled:
+		var ready := can_be_revived()
+		draw_circle(Vector2.ZERO, BUBBLE_RADIUS, Color(_body.color, 0.35 if ready else 0.2), true, -1.0, true)
+		draw_circle(Vector2.ZERO, BUBBLE_RADIUS, Color(_body.color, 1.0 if ready else 0.55), false, 2.0, true)
 
 
 func _physics_process(delta: float) -> void:
@@ -74,8 +138,26 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_player_jump_pressed(requesting_player: int) -> void:
-	if requesting_player == player_id:
+	if requesting_player == player_id and not _bubbled:
 		_jump_requested = true
+
+
+func _set_bubbled(bubbled: bool) -> void:
+	_bubbled = bubbled
+	collision_layer = 0 if bubbled else _living_layer
+	collision_mask = 0 if bubbled else _living_mask
+	set_physics_process(not bubbled)
+	_body.visible = not bubbled
+	queue_redraw()
+
+
+func _reset_motion() -> void:
+	velocity = Vector2.ZERO
+	_jump_requested = false
+	_can_cut_jump = false
+	_coyote_remaining = 0.0
+	_jump_buffer_remaining = 0.0
+	_wall_lock_remaining = 0.0
 
 
 func _update_horizontal(move: float, grounded: bool, delta: float) -> void:

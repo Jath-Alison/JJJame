@@ -1,5 +1,9 @@
 # Changelog
 
+## Bubble revives
+
+- **1.3.2** — Added a test hazard that puts players in fully player-controlled bubbles. Teammate contact can revive a player after 0.75 seconds. Bubbles stay steerable during a team wipe, and the team respawns at a checkpoint away from the spikes.
+
 ## Player movement prototype
 
 - **1.3.1, 1.3.1a** — Added a movement room to the group preview. Players can run, sprint, jump at variable heights, wall slide, and wall jump. Ground jumps allow a 0.1-second window after leaving an edge and a 0.1-second input buffer before landing.
