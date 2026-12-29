@@ -20,6 +20,12 @@ ColorBus="*res://autoloads/color_bus.gd"
 InputManager="*res://autoloads/input_manager.gd"
 AudioManager="*res://autoloads/audio_manager.gd"
 
+[display]
+
+window/size/viewport_width=1100
+window/size/viewport_height=580
+window/stretch/mode="canvas_items"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

@@ -1,5 +1,9 @@
 # Changelog
 
+## Player movement prototype
+
+- **1.3.1, 1.3.1a** — Added a movement room to the group preview. Players can run, sprint, jump at variable heights, wall slide, and wall jump. Ground jumps allow a 0.1-second window after leaving an edge and a 0.1-second input buffer before landing.
+
 ## Sound effect playback
 
 - **1.2.4** — Added an eight-voice `AudioManager` pool for overlapping one-shot sound effects. When all voices are busy, the newest sound replaces the one that started first.

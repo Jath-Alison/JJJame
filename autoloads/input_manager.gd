@@ -1,6 +1,7 @@
 extends Node
 
 signal player_triggered(player_id: int)
+signal player_jump_pressed(player_id: int)
 
 const KEYBOARD_1 := -1
 const KEYBOARD_2 := -2
@@ -77,20 +78,27 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var device := NO_DEVICE
+	var is_jump := false
 	if event is InputEventKey:
 		for keyboard in KEYBOARD_LAYOUTS:
-			if event.physical_keycode == KEYBOARD_LAYOUTS[keyboard].trigger:
+			var keys: Dictionary = KEYBOARD_LAYOUTS[keyboard]
+			if event.physical_keycode == keys.jump or event.physical_keycode == keys.trigger:
 				device = keyboard
+				is_jump = event.physical_keycode == keys.jump
 				break
-	elif event is InputEventJoypadButton and event.button_index == JOY_BUTTON_B:
+	elif event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_A, JOY_BUTTON_B]:
 		device = event.device
+		is_jump = event.button_index == JOY_BUTTON_A
 
 	if device == NO_DEVICE:
 		return
 	var player_index := _player_devices.find(device)
 	if player_index != -1:
-		get_viewport().set_input_as_handled()
-		player_triggered.emit(player_index + 1)
+		if is_jump:
+			player_jump_pressed.emit(player_index + 1)
+		else:
+			get_viewport().set_input_as_handled()
+			player_triggered.emit(player_index + 1)
 
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:

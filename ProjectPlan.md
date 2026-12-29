@@ -68,6 +68,7 @@
 
 * [ ] **1.3.2:** Implement controllable Rayman-style `Bubble` state (slow float toward living teammates; pops on contact with any living player; triggers checkpoint reset if all players are bubbled).
 * [ ] **1.3.3:** Time-box (1–2 hours) full player-to-player collision testing; if players wedge against walls/blocks, toggle off the player-to-player collision mask.
+* [ ] **Movement and controls follow-up:** Playtest the movement room with keyboard and gamepad. Tune acceleration, stopping, sprinting, jump height, wall slides, and wall jumps based on how they feel in play. Check stick dead zones, default bindings, and the timing of coyote jumps and buffered jumps.
 
 
 * *Definition of Done:* 2+ players can platform smoothly, trigger their assigned color channel, enter/exit bubbles, and reset on a team wipe.

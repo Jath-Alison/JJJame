@@ -1,11 +1,12 @@
 extends CenterContainer
 
-@onready var player_count: OptionButton = $Content/Setup/PlayerCount
-@onready var load_stage: Button = $Content/Setup/LoadStage
-@onready var roster: VBoxContainer = $Content/Roster
-@onready var triggers: HBoxContainer = $Content/Triggers
-@onready var status: Label = $Content/Status
-@onready var inputs: VBoxContainer = $Content/Inputs
+@onready var player_count: OptionButton = $Layout/Content/Setup/PlayerCount
+@onready var load_stage: Button = $Layout/Content/Setup/LoadStage
+@onready var roster: VBoxContainer = $Layout/Content/Roster
+@onready var triggers: HBoxContainer = $Layout/Content/Triggers
+@onready var status: Label = $Layout/Content/Status
+@onready var inputs: VBoxContainer = $Layout/Content/Inputs
+@onready var movement_room = $Layout/Room/Viewport/MovementRoom
 
 var _color_pickers: Array[OptionButton] = []
 var _input_labels: Array[Label] = []
@@ -88,6 +89,8 @@ func _load_stage() -> void:
 		return
 
 	InputManager.configure_players(count)
+	movement_room.load_players(count)
+	load_stage.release_focus()
 	for index in range(ColorBus.MAX_PLAYERS):
 		var button := triggers.get_child(index) as Button
 		button.disabled = index >= count

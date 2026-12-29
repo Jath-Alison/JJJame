@@ -8,6 +8,8 @@ JJJame is a local multiplayer platformer about timing jumps and coordinating col
 2. Import `project.godot` into the Godot Project Manager, or run `godot --editor --path .` from the repository root.
 3. Press **F6** with `main.tscn` open or **F5** to run the project. Choose the active player count and each player’s color, then click **Load stage**. Press a player’s trigger button to toggle the objects in all groups assigned to that player.
 
+The room beside the group preview is for testing movement. Hold jump to go higher. While falling, hold toward a wall to slide, then press jump to push off. **Load stage** returns all players to the starting area.
+
 Keep local export builds in `builds/` so they stay out of Git.
 
 ## Preview controls
@@ -34,4 +36,4 @@ Use this workflow once `LevelBase.tscn` is available.
 2. Duplicate `LevelBase.tscn` as your assigned `Level_XX.tscn` in `levels/`. Use the shared assets and edit your level scene.
 3. With Git, send your branch to the lead for review. Without Git, send the single `Level_XX.tscn` file to the lead for integration.
 
-The next milestone task is the player movement controller for running, jumping, and wall movement.
+The next milestone task is the bubble state for reviving players and resetting the team when everyone is bubbled.

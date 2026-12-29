@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://ui/group_preview.gd" id="1"]
 [ext_resource type="Script" path="res://ui/preview_object.gd" id="2"]
+[ext_resource type="PackedScene" path="res://levels/movement_room.tscn" id="3"]
 
 [node name="GroupPreview" type="CenterContainer"]
 anchors_preset = 15
@@ -11,47 +12,61 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Content" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(320, 0)
+[node name="Layout" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 24
+
+[node name="Content" type="VBoxContainer" parent="Layout"]
+custom_minimum_size = Vector2(430, 0)
 theme_override_constants/separation = 12
 
-[node name="Heading" type="Label" parent="Content"]
+[node name="Heading" type="Label" parent="Layout/Content"]
 theme_override_font_sizes/font_size = 28
 text = "Player group preview"
 
-[node name="Setup" type="HBoxContainer" parent="Content"]
+[node name="Setup" type="HBoxContainer" parent="Layout/Content"]
 
-[node name="Label" type="Label" parent="Content/Setup"]
+[node name="Label" type="Label" parent="Layout/Content/Setup"]
 text = "Active players"
 
-[node name="PlayerCount" type="OptionButton" parent="Content/Setup"]
+[node name="PlayerCount" type="OptionButton" parent="Layout/Content/Setup"]
 
-[node name="LoadStage" type="Button" parent="Content/Setup"]
+[node name="LoadStage" type="Button" parent="Layout/Content/Setup"]
 size_flags_horizontal = 10
 text = "Load stage"
 
-[node name="Roster" type="VBoxContainer" parent="Content"]
+[node name="Roster" type="VBoxContainer" parent="Layout/Content"]
 
-[node name="Objects" type="VBoxContainer" parent="Content"]
+[node name="Objects" type="VBoxContainer" parent="Layout/Content"]
 
-[node name="Object1" type="Label" parent="Content/Objects"]
+[node name="Object1" type="Label" parent="Layout/Content/Objects"]
 script = ExtResource("2")
 
-[node name="Object2" type="Label" parent="Content/Objects"]
+[node name="Object2" type="Label" parent="Layout/Content/Objects"]
 script = ExtResource("2")
 group_id = 2
 
-[node name="Object3" type="Label" parent="Content/Objects"]
+[node name="Object3" type="Label" parent="Layout/Content/Objects"]
 script = ExtResource("2")
 group_id = 3
 
-[node name="Object4" type="Label" parent="Content/Objects"]
+[node name="Object4" type="Label" parent="Layout/Content/Objects"]
 script = ExtResource("2")
 group_id = 4
 
-[node name="Triggers" type="HBoxContainer" parent="Content"]
+[node name="Triggers" type="HBoxContainer" parent="Layout/Content"]
 theme_override_constants/separation = 8
 
-[node name="Status" type="Label" parent="Content"]
+[node name="Status" type="Label" parent="Layout/Content"]
+autowrap_mode = 3
 
-[node name="Inputs" type="VBoxContainer" parent="Content"]
+[node name="Inputs" type="VBoxContainer" parent="Layout/Content"]
+
+[node name="Room" type="SubViewportContainer" parent="Layout"]
+custom_minimum_size = Vector2(576, 320)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Viewport" type="SubViewport" parent="Layout/Room"]
+size = Vector2i(576, 320)
+
+[node name="MovementRoom" parent="Layout/Room/Viewport" instance=ExtResource("3")]
