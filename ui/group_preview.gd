@@ -5,8 +5,10 @@ extends CenterContainer
 @onready var roster: VBoxContainer = $Content/Roster
 @onready var triggers: HBoxContainer = $Content/Triggers
 @onready var status: Label = $Content/Status
+@onready var inputs: VBoxContainer = $Content/Inputs
 
 var _color_pickers: Array[OptionButton] = []
+var _input_labels: Array[Label] = []
 
 
 func _ready() -> void:
@@ -33,11 +35,41 @@ func _ready() -> void:
 		button.pressed.connect(_trigger_player.bind(player_id))
 		triggers.add_child(button)
 
+		var input_label := Label.new()
+		inputs.add_child(input_label)
+		_input_labels.append(input_label)
+
+	InputManager.player_triggered.connect(_trigger_player)
 	player_count.select(0)
 	player_count.item_selected.connect(_show_roster)
 	load_stage.pressed.connect(_load_stage)
 	_show_roster(player_count.selected)
 	_load_stage()
+
+
+func _process(_delta: float) -> void:
+	for index in range(_input_labels.size()):
+		var label := _input_labels[index]
+		if not label.visible:
+			continue
+		var player_id := index + 1
+		var device := InputManager.get_player_device(player_id)
+		var device_name: String
+		match device:
+			InputManager.KEYBOARD_1:
+				device_name = "Keyboard 1"
+			InputManager.KEYBOARD_2:
+				device_name = "Keyboard 2"
+			InputManager.NO_DEVICE:
+				device_name = "Waiting for a controller"
+			_:
+				device_name = "Gamepad %d" % device
+
+		label.text = "P%d · %s · Move %+.2f · Jump %s · Sprint %s" % [
+			player_id, device_name, InputManager.get_move_axis(player_id),
+			"on" if InputManager.is_jump_pressed(player_id) else "off",
+			"on" if InputManager.is_sprint_pressed(player_id) else "off",
+		]
 
 
 func _show_roster(last_player_index: int) -> void:
@@ -55,10 +87,12 @@ func _load_stage() -> void:
 		status.text = "Unable to load stage colors."
 		return
 
+	InputManager.configure_players(count)
 	for index in range(ColorBus.MAX_PLAYERS):
 		var button := triggers.get_child(index) as Button
 		button.disabled = index >= count
-	status.text = "Stage loaded. Press a player button to test group assignments."
+		_input_labels[index].visible = index < count
+	status.text = "Stage loaded. Use a trigger key, button, or preview control."
 
 
 func _trigger_player(player_id: int) -> void:

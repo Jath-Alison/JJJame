@@ -10,6 +10,16 @@ JJJame is a local multiplayer platformer about timing jumps and coordinating col
 
 Keep local export builds in `builds/` so they stay out of Git.
 
+## Preview controls
+
+| Device | Move | Jump | Sprint | Trigger |
+| --- | --- | --- | --- | --- |
+| Keyboard 1 | A / D | W | F | G |
+| Keyboard 2 | Left / Right | Up | Comma | Period |
+| Gamepad | Left stick / D-pad | A / Cross | X / Square | B / Circle |
+
+On **Load stage**, connected gamepads are assigned in device ID order, followed by the two keyboard layouts. Plugging in a controller fills an open seat. If a controller disconnects, an available controller or keyboard can take its seat. Other players keep their assignments until the next stage load. The preview shows each active player's assigned device and current inputs.
+
 ## Object groups
 
 Assign each object a group ID from 1 to 4 in the scene. On stage load, groups are assigned in player order and wrap back to Player 1 as needed. With two players, P1 gets groups 1 and 3, and P2 gets groups 2 and 4. Each group takes its assigned player’s color and shape. Trigger routing follows the player assignment even if two players choose the same color.
@@ -24,4 +34,4 @@ Use this workflow once `LevelBase.tscn` is available.
 2. Duplicate `LevelBase.tscn` as your assigned `Level_XX.tscn` in `levels/`. Use the shared assets and edit your level scene.
 3. With Git, send your branch to the lead for review. Without Git, send the single `Level_XX.tscn` file to the lead for integration.
 
-The next infrastructure task is the input manager for two keyboard layouts and hot-plugged gamepads.
+The next infrastructure task is the pooled audio manager for overlapping sound effects.

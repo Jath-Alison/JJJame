@@ -1,5 +1,9 @@
 # Changelog
 
+## Local player input
+
+- **1.2.3** — Added per-player input for two keyboard layouts and up to four hot-plugged gamepads. The preview shows live movement, jump, and sprint inputs, and the trigger control toggles the assigned player’s groups.
+
 ## Verified player group preview
 
 - **1.1.2 (partial)** — Local exports go in the ignored `builds/` directory. The local Godot 4.8 build is documented. Verifying the other developers’ builds is still pending.

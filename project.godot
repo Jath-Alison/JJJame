@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 [autoload]
 
 ColorBus="*res://autoloads/color_bus.gd"
+InputManager="*res://autoloads/input_manager.gd"
 
 [rendering]
 
