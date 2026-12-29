@@ -13,11 +13,7 @@ var _wipe_elapsed := 0.0
 @onready var _players: Node2D = $Players
 @onready var _checkpoint: Marker2D = $Checkpoint
 @onready var _wipe_notice: Label = $WipeNotice
-@onready var _hazard_shape: CollisionShape2D = $Hazard/CollisionShape2D
-
-
-func _ready() -> void:
-	$Hazard.body_entered.connect(_on_hazard_body_entered, CONNECT_DEFERRED)
+@onready var _spikes: Polygon2D = $Spikes
 
 
 func load_players(count: int) -> void:
@@ -35,9 +31,14 @@ func load_players(count: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var hazard_bounds := Rect2(_spikes.to_global(_spikes.polygon[0]), Vector2.ZERO)
+	for point in _spikes.polygon:
+		hazard_bounds = hazard_bounds.expand(_spikes.to_global(point))
 	var living: Array[PLAYER_CONTROLLER] = []
 	var bubbles: Array[PLAYER_CONTROLLER] = []
 	for player: PLAYER_CONTROLLER in _players.get_children():
+		if not player.is_bubbled() and hazard_bounds.intersects(player.get_body_bounds(), true):
+			player.enter_bubble()
 		if player.is_bubbled():
 			player.move_bubble(_bubble_bounds, delta)
 			bubbles.append(player)
@@ -57,19 +58,20 @@ func _physics_process(delta: float) -> void:
 		if not bubble.can_be_revived():
 			continue
 		for teammate in living:
-			if teammate.touches_bubble(bubble.global_position):
-				bubble.respawn_at(teammate.global_position)
+			if teammate.touches_bubble(bubble.global_position) and _try_revive(bubble, teammate, hazard_bounds):
 				break
 
 
-func _on_hazard_body_entered(body: Node2D) -> void:
-	if not is_instance_valid(body) or not body is PLAYER_CONTROLLER or body.get_parent() != _players:
-		return
-	# A deferred overlap can arrive after a player has returned to the checkpoint.
-	var size: Vector2 = _hazard_shape.shape.size
-	var bounds := Rect2(_hazard_shape.global_position - size * 0.5, size)
-	if bounds.intersects(body.get_body_bounds(), true):
-		body.enter_bubble()
+func _try_revive(bubble: PLAYER_CONTROLLER, teammate: PLAYER_CONTROLLER, hazard_bounds: Rect2) -> bool:
+	var spacing := (bubble.get_body_bounds().size + teammate.get_body_bounds().size) * 0.5 + Vector2.ONE
+	var side := -1.0 if bubble.global_position.x < teammate.global_position.x else 1.0
+	var offsets := [Vector2(side * spacing.x, 0.0), Vector2(-side * spacing.x, 0.0), Vector2(0.0, -spacing.y)]
+	for offset: Vector2 in offsets:
+		var point := teammate.global_position + offset
+		if not hazard_bounds.intersects(bubble.get_body_bounds_at(point), true) and bubble.can_respawn_at(point):
+			bubble.respawn_at(point)
+			return true
+	return false
 
 
 func _checkpoint_position(player_id: int) -> Vector2:

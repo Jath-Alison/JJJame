@@ -68,8 +68,9 @@
 
 * [ ] **1.3.2:** Implement a player-controlled `Bubble` state with four-direction movement. After a short revive cooldown, contact with any living teammate pops the bubble. If all players are bubbled, reset the team at the checkpoint.
 * [ ] **Bubble revive cooldown follow-up:** Playtest deaths near living teammates. Increase the current 0.75-second cooldown if revives still happen too quickly. Keep bubble movement available throughout the cooldown.
-* [ ] **1.3.3:** Time-box (1–2 hours) full player-to-player collision testing; if players wedge against walls/blocks, toggle off the player-to-player collision mask.
-* [ ] **Movement and controls follow-up:** Playtest the movement room with keyboard and gamepad. Tune acceleration, stopping, sprinting, jump height, wall slides, and wall jumps based on how they feel in play. Check stick dead zones, default bindings, and the timing of coyote jumps and buffered jumps.
+* [x] **1.3.3:** Headless collision tests reproduced players getting pinned at a wall and at a step with full player-to-player collision. The terrain-only collision mask let both players move clear.
+* [ ] **Movement and controls follow-up:** Playtest the movement room with keyboard and gamepad. Try solid player collisions around walls and steps in a live multiplayer session. Tune acceleration, stopping, sprinting, jump height, wall slides, and wall jumps based on how they feel in play. Check stick dead zones, default bindings, and the timing of coyote jumps and buffered jumps.
+* [ ] **Wall-jump momentum follow-up:** Let horizontal input influence momentum as soon as a wall jump begins. Tune the initial push so the player clears the wall without a fixed-speed lockout.
 
 
 * *Definition of Done:* 2+ players can platform smoothly, trigger their assigned color channel, enter/exit bubbles, and reset on a team wipe.
@@ -167,7 +168,6 @@
 ## 3. Open Questions & Deferred Decisions
 
 * **Unresolved Questions:**
-* *Player-to-Player Collision Verdict:* Will be decided during Task 1.3.3 after a 1–2 hour live playtest (keep full collision vs. disable via collision mask).
 * *Exact Push-Out Radius on `ToggleBlock`:* Tune during Task 2.2.1 playtesting (start at 1 tile / 32–64px) to balance forgiveness against unintentional wall-clipping.
 
 

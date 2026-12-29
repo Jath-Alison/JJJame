@@ -26,6 +26,11 @@ window/size/viewport_width=1100
 window/size/viewport_height=580
 window/stretch/mode="canvas_items"
 
+[layer_names]
+
+2d_physics/layer_1="Terrain"
+2d_physics/layer_2="Players"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

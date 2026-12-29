@@ -1,5 +1,13 @@
 # Changelog
 
+## Player collision
+
+- **1.3.3** — Headless comparisons reproduced players getting pinned by teammates at a wall and a step with solid player collision enabled. The player scene enables solid player collision for the live playtest. Wall slides and wall jumps require terrain contact.
+- Fixed lower players getting stuck while carrying a teammate against a wall or step.
+- Grounded players can push teammates sideways, including when backing out of a wall or step.
+- Jumping from beneath a teammate gives both players a hop. Ceilings still limit the jump.
+- Sideways pushes stop at terrain, and players recover from shallow wall overlaps caused by teammate pressure.
+
 ## Bubble revives
 
 - **1.3.2** — Added a test hazard that puts players in fully player-controlled bubbles. Teammate contact can revive a player after 0.75 seconds. Bubbles stay steerable during a team wipe, and the team respawns at a checkpoint away from the spikes.
