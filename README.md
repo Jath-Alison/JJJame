@@ -34,4 +34,4 @@ Use this workflow once `LevelBase.tscn` is available.
 2. Duplicate `LevelBase.tscn` as your assigned `Level_XX.tscn` in `levels/`. Use the shared assets and edit your level scene.
 3. With Git, send your branch to the lead for review. Without Git, send the single `Level_XX.tscn` file to the lead for integration.
 
-The next infrastructure task is the pooled audio manager for overlapping sound effects.
+The next milestone task is the player movement controller for running, jumping, and wall movement.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Sound effect playback
+
+- **1.2.4** — Added an eight-voice `AudioManager` pool for overlapping one-shot sound effects. When all voices are busy, the newest sound replaces the one that started first.
+
 ## Local player input
 
 - **1.2.3** — Added per-player input for two keyboard layouts and up to four hot-plugged gamepads. The preview shows live movement, jump, and sprint inputs, and the trigger control toggles the assigned player’s groups.
