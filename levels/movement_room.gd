@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		if not player.is_bubbled() and hazard_bounds.intersects(player.get_body_bounds(), true):
 			player.enter_bubble()
 		if player.is_bubbled():
-			player.move_bubble(_bubble_bounds, delta)
+			player.move_bubble(_visible_bubble_bounds(), delta)
 			bubbles.append(player)
 		else:
 			living.append(player)
@@ -74,6 +74,12 @@ func _try_revive(bubble: PLAYER_CONTROLLER, teammate: PLAYER_CONTROLLER, hazard_
 			bubble.respawn_at(point)
 			return true
 	return false
+
+
+func _visible_bubble_bounds() -> Rect2:
+	var visible_bounds: Rect2 = _camera.get_visible_bounds().grow(-PLAYER_CONTROLLER.BUBBLE_RADIUS)
+	var clipped := _bubble_bounds.intersection(visible_bounds)
+	return clipped if clipped.has_area() else _bubble_bounds
 
 
 func _checkpoint_position(player_id: int) -> Vector2:

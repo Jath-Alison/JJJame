@@ -82,7 +82,7 @@
 * *Dependencies:* Task 1.3
 * *Sub-tasks:*
 * [x] **1.4.1:** Frame all active players with a camera that smoothly pans and zooms between configurable limits.
-* [ ] **1.4.2:** Add an off-screen tether. If an active player stays outside the viewport bounds for more than 1.5 seconds, place them in a player-controlled bubble.
+* [x] **1.4.2:** Add an off-screen tether. If an active player stays outside the viewport bounds for more than 1.5 seconds, place them in a player-controlled bubble.
 
 
 * *Definition of Done:* Splitting 2–4 players apart smoothly zooms out to the cap and bubbles trailing players without trapping anyone off-screen.

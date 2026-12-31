@@ -12,7 +12,7 @@ The room beside the group preview is for testing movement. Players can stand on 
 
 The spikes at the base of the left wall put a player in a bubble. Move it with **WASD**, the **arrow keys**, or the controller’s **left stick or D-pad**. The bubble can move immediately and brightens after a 0.75-second cooldown, when touching a living teammate revives the player. If everyone is bubbled, players can keep steering until the room resets the team at the checkpoint.
 
-The movement-room camera follows living players. It zooms out as they spread apart and zooms in when they regroup.
+The movement-room camera follows living players. It zooms out as they spread apart and zooms in when they regroup. When multiple living players are active, anyone who stays outside the camera view for more than 1.5 seconds is placed in a player-controlled bubble clamped to the visible area.
 
 Keep local export builds in `builds/` so they stay out of Git.
 
@@ -40,4 +40,4 @@ Use this workflow once `LevelBase.tscn` is available.
 2. Duplicate `LevelBase.tscn` as your assigned `Level_XX.tscn` in `levels/`. Use the shared assets and edit your level scene.
 3. With Git, send your branch to the lead for review. Without Git, send the single `Level_XX.tscn` file to the lead for integration.
 
-The next milestone task is the off-screen tether.
+The next milestone task is the `ColorToy` base class.

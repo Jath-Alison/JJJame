@@ -3,6 +3,7 @@
 ## Multiplayer camera
 
 - **1.4.1** — Added a movement-room camera that frames living players and smooths its pan and zoom as the team moves. The team wipe notice stays fixed on screen.
+- **1.4.2** — Added an off-screen tether to the movement-room camera. When multiple living players are active, any player who stays outside the camera view for more than 1.5 seconds enters a player-controlled bubble kept within the visible area.
 
 ## Player collision
 
